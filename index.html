@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Club</title>
+<style>
+    body {
+        margin: 0;  
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }   
+
+    /* ===== Navigation ===== */
+    header {
+        background: #0d253f;
+        color: white;  
+        padding: 10px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .logo {
+        font-size: 1.5em;
+        font-weight: bold;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+    }
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav ul li a:hover {
+        color: #ff9800;
+    }
+    .menu-toggle {
+        display: none;
+        cursor: pointer;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+        background: url('images/banner.jpg') no-repeat center/cover;
+        height: 50vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+    }
+    .hero h1 {
+        background: rgba(0,0,0,0.5);
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    section {
+        padding: 40px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0d253f;
+    }
+
+    /* ===== Player Gallery ===== */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    .player-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+    .player-card:hover {
+        transform: scale(1.05);
+    }
+    .player-card img {
+        width: 100%;
+    }
+    .player-card h3 {
+        margin: 10px 0;
+    }
+
+    /* ===== Cards (Matches, News, Live Events) ===== */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* ===== Contact Form ===== */
+    form {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        padding: 10px 20px;
+        background: #ff9800;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    button:hover {
+        background: #e68900;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+        background: #0d253f;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            width: 100%;
+            display: none;
+        }
+        nav ul.show {
+            display: flex;
+        }
+        .menu-toggle {
+            display: block;
+            color: white;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">⚽ Football Club</div>
+        <span class="menu-toggle">☰</span>
+        <ul>
+            <li><a href="#players">Players</a></li>
+            <li><a href="#matches">Matches</a></li>
+            <li><a href="#live">Live Events</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Welcome to Our Football Club</h1>
+</div>
+
+<section id="players">
+    <h2>Player Gallery</h2>
+    <div class="gallery" id="playerGallery"></div>
+</section>
+
+<section id="matches">
+    <h2>Upcoming Matches</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>FC Tigers vs City Hawks</h3>
+            <p>Date: 20 Aug 2025</p>
+            <p>Location: National Stadium</p>
+        </div>
+        <div class="card">
+            <h3>Ocean Waves vs FC Tigers</h3>
+            <p>Date: 27 Aug 2025</p>
+            <p>Location: Ocean Arena</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEW Live Match Events Section ===== -->
+<section id="live">
+    <h2>Live Match Events</h2>
+    <div class="cards" id="liveEvents"></div>
+</section>
+
+<section id="news">
+    <h2>Latest News</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>New Player Signed</h3>
+            <p>We are excited to announce a new striker joining the team this season!</p>
+        </div>
+        <div class="card">
+            <h3>Training Camp</h3>
+            <p>Our pre-season training camp starts next week to prepare for the big games ahead.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Football Club | All Rights Reserved</p>
+</footer>
+
+<script>
+    // ===== Players Data (Added More Images) =====
+    const players = [
+        { name: "Lionel Messi", img: "images/player1.jpg" },
+        { name: "Cristiano Ronaldo", img: "images/player2.jpg" },
+        { name: "Neymar Jr", img: "images/player3.jpg" },
+        { name: "Eden Hazard", img: "images/player4.jpg" },
+        { name: "Roberto carlos", img: "images/player5.jpg" },
+        { name: "Kevin De Bruyne", img: "images/player6.jpg" },
+        { name: "Virgil van Dijk", img: "images/player7.jpg" },
+        { name: "Kylian Mbappé", img: "images/player8.jpg" },
+        { name: "Paolo Maldhini", img: "images/player9.jpg" },
+        { name: "Ronaldhino", img: "images/player10.jpg" }
+    ];
+    const gallery = document.getElementById("playerGallery");
+    players.forEach(player => {
+        const card = document.createElement("div");
+        card.className = "player-card";
+        card.innerHTML = `
+            <img src="${player.img}" alt="${player.name}">
+            <h3>${player.name}</h3>
+        `;
+        gallery.appendChild(card);
+    });
+
+    // ===== Live Match Events Data =====
+    const events = [
+        { time: "10'", event: "⚽ Goal by Messi" },
+        { time: "25'", event: "🟨 Yellow Card - Ronaldo" },
+        { time: "33'", event: "🔄 Substitution: Neymar OUT, Mbappé IN" },
+        { time: "45+2'", event: "⏱️ Half-Time Whistle" }
+    ];
+    const liveContainer = document.getElementById("liveEvents");
+    events.forEach(e => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <h3>${e.time}</h3>
+            <p>${e.event}</p>
+        `;
+        liveContainer.appendChild(card);
+    });
+
+    // ===== Contact Form =====
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Thank you! Your message has been sent.");
+        this.reset();
+    });
+
+    // ===== Mobile Menu Toggle =====
+    document.querySelector(".menu-toggle").addEventListener("click", () => {
+        document.querySelector("nav ul").classList.toggle("show");
+    });
+</script>
+
+</body>
+</html>
